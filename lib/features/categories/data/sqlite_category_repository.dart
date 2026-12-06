@@ -22,7 +22,7 @@ class SqliteCategoryRepository implements CategoryRepository {
     ];
     await db.transaction(() async {
       for (final c in defaults) {
-        await db.customStatement('INSERT OR IGNORE INTO categories(id,name,icon_code,color_value) VALUES(?,?,?,?)', c.toList());
+        await db.customStatement('INSERT OR IGNORE INTO categories(id,name,icon_code,color_value) VALUES(?,?,?,?)', [c.$1, c.$2, c.$3, c.$4]);
       }
     });
   }

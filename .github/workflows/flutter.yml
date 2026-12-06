@@ -23,11 +23,12 @@ jobs:
           set +e
           flutter analyze --machine > analyze.log 2>&1
           analyze_status=$?
-          python3 - <<'PY'
+          ANALYZE_STATUS="$analyze_status" python3 - <<'PY'
           import os
           from urllib.parse import unquote, urlparse
 
           root = os.environ['GITHUB_WORKSPACE'] + os.sep
+          diagnostics = 0
           for line in open('analyze.log', encoding='utf-8'):
               fields = line.rstrip('\n').split('|', 7)
               if len(fields) != 8 or fields[0] not in {'ERROR', 'WARNING', 'INFO'}:
@@ -39,6 +40,12 @@ jobs:
               level = {'ERROR': 'error', 'WARNING': 'warning', 'INFO': 'notice'}[severity]
               message = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
               print(f'::{level} file={path},line={row},col={column}::{code}: {message}')
+              diagnostics += 1
+          if diagnostics == 0 and os.environ.get('ANALYZE_STATUS') != '0':
+              for line in open('analyze.log', encoding='utf-8'):
+                  message = line.rstrip().replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A').replace('::', '%3A%3A')
+                  if message:
+                      print(f'::error::{message}')
           PY
           exit "$analyze_status"
       - name: Unit tests
