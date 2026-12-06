@@ -1,5 +1,4 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../features/budgets/domain/budget_repository.dart';
 import '../features/categories/domain/category.dart';
 import '../features/transactions/domain/transaction.dart';
 import 'providers.dart';

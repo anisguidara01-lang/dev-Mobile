@@ -1,5 +1,4 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/app_localizations.dart';
 import 'router.dart';
@@ -21,12 +20,7 @@ class MasroufApp extends ConsumerWidget {
       darkTheme: _theme(Brightness.dark),
       locale: switch (ref.watch(localeProvider)) { 'fr' => const Locale('fr'), 'ar' => const Locale('ar'), _ => null },
       supportedLocales: const [Locale('fr'), Locale('ar')],
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
+      localizationsDelegates: [AppLocalizations.delegate, ...GlobalMaterialLocalizations.delegates],
     );
   }
 

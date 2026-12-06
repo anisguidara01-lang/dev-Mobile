@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 import '../../../app/data_providers.dart';
@@ -8,6 +8,7 @@ import '../../../core/currency.dart';
 import '../../../core/category_label.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../budgets/domain/budget.dart';
+import '../../budgets/domain/budget_calculator.dart';
 
 class BudgetsScreen extends ConsumerWidget {
   const BudgetsScreen({super.key});
@@ -19,7 +20,7 @@ class BudgetsScreen extends ConsumerWidget {
     return Scaffold(appBar: AppBar(title: Text(l10n.budgets)), floatingActionButton: FloatingActionButton.extended(onPressed: () => _showBudgetForm(context, ref), icon: const Icon(Icons.add), label: Text(l10n.addBudget)),
       body: budgets.when(loading: () => const AsyncPanel(loading: true, error: false, empty: false, child: SizedBox()), error: (e,s) => AsyncPanel(loading: false, error: true, empty: false, onRetry: () => ref.invalidate(budgetsProvider), child: const SizedBox()), data: (rows) => AsyncPanel(loading: false, error: false, empty: rows.isEmpty, child: RefreshIndicator(onRefresh: () async => ref.invalidate(budgetsProvider), child: ListView(padding: const EdgeInsets.fromLTRB(16, 16, 16, 96), children: [
         for (final row in rows) _BudgetCard(name: categoryLabel(row.categoryName, context), progress: const BudgetCalculator().calculate(spentMilli: row.spentMilli, limitMilli: row.budget.limitMilli), locale: locale, warning80: l10n.warning80, warning100: l10n.warning100, onEdit: () => _showBudgetForm(context, ref, categoryId: row.budget.categoryId, initialLimit: row.budget.limitMilli)),
-      ]))));
+      ])))));
   }
 }
 
