@@ -56,7 +56,7 @@ The SQLite schema is created and migrated by Drift in `lib/features/transactions
 
 ## Quality checks
 
-Run `flutter analyze` and `flutter test` from the project root. Tests use an in-memory Drift database and do not access personal data. Device-level checks should include Arabic layout direction, sharing a CSV, and restarting the app to confirm preferences and transactions persist.
+Run `flutter analyze`, `flutter test`, and `flutter build apk --debug` from the project root. These three checks pass in the public GitHub Actions workflow. Tests use an in-memory Drift database and do not access personal data. Device-level checks should include Arabic layout direction, sharing a CSV, and restarting the app to confirm preferences and transactions persist.
 
 ## Project deliverables
 

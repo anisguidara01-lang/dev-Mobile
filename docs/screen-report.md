@@ -1,6 +1,6 @@
 # Rapport de présentation visuelle — Masrouf
 
-Les captures d'écran finales doivent être prises sur émulateur ou téléphone après exécution de l'application. Le SDK Flutter n'étant pas installé dans l'environnement de préparation, aucun faux écran n'est présenté comme une capture réelle. Ajouter les images dans `docs/screenshots/` puis remplacer les emplacements ci-dessous avant remise.
+Les captures d'écran finales doivent être prises sur émulateur ou téléphone après exécution de l'application. Le SDK Flutter et un émulateur ne sont pas disponibles dans l'environnement de préparation; aucun faux écran n'est présenté comme une capture réelle. La CI a compilé l'APK debug. Ajouter les images dans `docs/screenshots/` puis remplacer les emplacements ci-dessous avant remise.
 
 ## Tableau de bord
 

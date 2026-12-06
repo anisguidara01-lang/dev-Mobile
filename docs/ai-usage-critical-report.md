@@ -18,7 +18,7 @@ ShellRoute(builder: (context, state, child) => _AppShell(location: state.uri.pat
 ])
 ```
 
-**Évaluation et validation humaine** : le routage shell conserve la navigation principale; l'identifiant de modification est un paramètre de chemin. La base a été explicitement relue pour vérifier les trois tables, les contraintes de montant, les clés étrangères, les index et l'unicité du budget mensuel. Le code utilise des requêtes SQL paramétrées via Drift. L'équipe doit exécuter l'analyse Flutter sur sa version de SDK et faire une revue d'intégrité SQLite sur appareil.
+**Évaluation et validation humaine** : le routage shell conserve la navigation principale; l'identifiant de modification est un paramètre de chemin. La base a été explicitement relue pour vérifier les trois tables, les contraintes de montant, les clés étrangères, les index et l'unicité du budget mensuel. Le code utilise des requêtes SQL paramétrées via Drift. `flutter analyze` et la compilation APK debug ont passé sur Flutter stable dans GitHub Actions. La revue d'intégrité SQLite sur appareil reste à faire.
 
 ## Cas 2 — Précision monétaire et budget
 
@@ -32,7 +32,7 @@ bool get warning80 => ratio >= 0.8 && ratio < 1;
 bool get exceeded => ratio >= 1;
 ```
 
-**Évaluation et validation humaine** : les valeurs monétaires sont des entiers en millimes, et non des doubles, dans le domaine et la base; le double n'est utilisé que pour la barre visuelle. Les seuils sont inclusifs à 80 % et à 100 %. Le test unitaire couvre la limite exacte, un dépassement et un budget nul. Cette solution suppose une dépense cumulée non négative et rejette les paramètres négatifs dans le calculateur.
+**Évaluation et validation humaine** : les valeurs monétaires sont des entiers en millimes, et non des doubles, dans le domaine et la base; le double n'est utilisé que pour la barre visuelle. Les seuils sont inclusifs à 80 % et à 100 %. Les tests couvrent la limite exacte, un dépassement, un budget nul et les entrées négatives; la suite de tests CI est passée. Cette solution suppose une dépense cumulée non négative et rejette les paramètres négatifs dans le calculateur.
 
 ## Cas 3 — Parcours utilisateur et accès plateforme
 
@@ -47,14 +47,14 @@ await file.writeAsString(content, flush: true);
 await SharePlus.instance.share(ShareParams(files: [XFile(file.path)], subject: 'Masrouf - transactions'));
 ```
 
-**Évaluation et validation humaine** : le contenu inclut le BOM UTF-8 pour améliorer l'ouverture dans les tableurs, et passe par la feuille de partage du système. Le filtre de dates traite la borne finale comme inclusive au niveau du jour. La validation finale devra contrôler le fichier depuis un tableur francophone et vérifier le partage Android/iOS, qui ne peut pas être exécuté ici sans SDK/émulateur.
+**Évaluation et validation humaine** : le contenu inclut le BOM UTF-8 pour améliorer l'ouverture dans les tableurs, et passe par la feuille de partage du système. Le filtre de dates traite la borne finale comme inclusive au niveau du jour. Le partage depuis un tableur francophone et le partage natif Android/iOS restent à vérifier sur appareil; le runner CI n'a pas simulé ces services de plateforme.
 
 ## Corrections et limites
 
 - Les six catégories fournies sont enregistrées avec des identifiants stables; les libellés arabes standards sont affichés dans l'interface.
 - Le modèle monétaire a été conçu dès le départ en entiers millimes dans le domaine et la base; aucune précision binaire flottante n'est utilisée pour les opérations comptables.
 - Les résultats asynchrones sont conservés au niveau des fournisseurs; les écrans présentent chargement, erreur avec reprise et état vide.
-- L'assistance IA ne remplace pas la revue de sécurité des données, l'essai sur appareils réels ni l'évaluation académique. Aucun résultat d'analyse ou de test n'est déclaré réussi sans exécution effective.
+- L'assistance IA ne remplace pas la revue de sécurité des données, l'essai sur appareils réels ni l'évaluation académique. GitHub Actions a exécuté avec succès `flutter analyze`, tous les tests et `flutter build apk --debug`.
 
 ## Répartition du binôme
 
