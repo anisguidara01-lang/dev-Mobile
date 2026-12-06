@@ -21,7 +21,7 @@ jobs:
       - name: Analyze
         run: |
           set +e
-          flutter analyze --machine > analyze.log
+          flutter analyze --machine > analyze.log 2>&1
           analyze_status=$?
           python3 - <<'PY'
           import os
@@ -43,4 +43,16 @@ jobs:
           exit "$analyze_status"
       - name: Unit tests
         if: always()
-        run: flutter test
+        run: |
+          set +e
+          flutter test --reporter expanded > test.log 2>&1
+          test_status=$?
+          if [ "$test_status" -ne 0 ]; then
+            python3 - <<'PY'
+          for line in open('test.log', encoding='utf-8'):
+              message = line.rstrip().replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')
+              if message:
+                  print(f'::error::{message}')
+          PY
+          fi
+          exit "$test_status"
