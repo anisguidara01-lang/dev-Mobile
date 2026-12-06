@@ -14,6 +14,8 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
+      - name: Generate Android runner
+        run: flutter create --platforms android --project-name masrouf .
       - name: Resolve packages
         run: flutter pub get
       - name: Generate localizations
@@ -63,3 +65,5 @@ jobs:
           PY
           fi
           exit "$test_status"
+      - name: Build debug APK
+        run: flutter build apk --debug

@@ -2,6 +2,8 @@
 
 Masrouf is an offline-first Flutter expense tracker designed for Tunisian users. It stores money as integer millimes (1 TND = 1,000 millimes), so calculations remain exact to the dinar's three decimal places.
 
+Public source repository: [anisguidara01-lang/dev-Mobile](https://github.com/anisguidara01-lang/dev-Mobile).
+
 ## Requirements
 
 - Flutter stable with Dart 3.5 or newer
@@ -58,4 +60,4 @@ Run `flutter analyze` and `flutter test` from the project root. Tests use an in-
 
 ## Project deliverables
 
-The assignment's specification, critical AI-assistance report, screen documentation report, and oral presentation outline are in [`docs/`](docs/). Real emulator screenshots and a public GitHub URL must be added after running the project and publishing the repository with the project team's account.
+The assignment's specification, critical AI-assistance report, screen documentation report, and oral presentation outline are in [`docs/`](docs/). The screenshot report lists the real emulator captures still required for the final academic submission.
