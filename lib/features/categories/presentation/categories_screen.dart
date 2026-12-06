@@ -17,9 +17,14 @@ class CategoriesScreen extends ConsumerWidget {
     return Scaffold(appBar: AppBar(title: Text(l10n.category)), floatingActionButton: FloatingActionButton(onPressed: () => _editCategory(context, ref), child: const Icon(Icons.add)), body: categories.when(
       loading: () => const AsyncPanel(loading: true, error: false, empty: false, child: SizedBox()),
       error: (e,s) => AsyncPanel(loading: false, error: true, empty: false, onRetry: () => ref.invalidate(categoriesProvider), child: const SizedBox()),
-      data: (items) => AsyncPanel(loading: false, error: false, empty: items.isEmpty, child: ListView(children: [for (final c in items) ListTile(leading: CircleAvatar(backgroundColor: Color(c.colorValue), child: Icon(IconData(c.iconCode, fontFamily: 'MaterialIcons'), color: Colors.white)), title: Text(categoryLabel(c.name, context)), onTap: () => _editCategory(context, ref, current: c), trailing: IconButton(icon: const Icon(Icons.delete_outline), onPressed: () => _removeCategory(context, ref, c)))])),
+      data: (items) => AsyncPanel(loading: false, error: false, empty: items.isEmpty, child: ListView(children: [for (final c in items) ListTile(leading: CircleAvatar(backgroundColor: Color(c.colorValue), child: Icon(_iconForCode(c.iconCode), color: Colors.white)), title: Text(categoryLabel(c.name, context)), onTap: () => _editCategory(context, ref, current: c), trailing: IconButton(icon: const Icon(Icons.delete_outline), onPressed: () => _removeCategory(context, ref, c)))])),
     ));
   }
+}
+
+IconData _iconForCode(int code) {
+  const icons = [Icons.restaurant, Icons.directions_bus, Icons.receipt_long, Icons.health_and_safety, Icons.movie, Icons.work, Icons.shopping_bag, Icons.home];
+  return icons.where((icon) => icon.codePoint == code).firstOrNull ?? Icons.category_outlined;
 }
 
 Future<void> _editCategory(BuildContext context, WidgetRef ref, {ExpenseCategory? current}) async {

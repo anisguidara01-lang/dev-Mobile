@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../../app/data_providers.dart';
-import '../../../app/providers.dart';
 import '../../../core/async_panel.dart';
 import '../../../core/currency.dart';
 import '../../../core/category_label.dart';
@@ -32,13 +31,31 @@ class DashboardScreen extends ConsumerWidget {
           ])),
         ])),
         const SizedBox(height: 20), Text(l10n.spendingByCategory, style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 12), SizedBox(height: 210, child: categories.when(
-          loading: () => const Center(child: CircularProgressIndicator()), error: (e,s) => Center(child: Column(mainAxisSize: MainAxisSize.min, children: [Text(l10n.errorGeneric), TextButton(onPressed: () => ref.invalidate(categoriesProvider), child: Text(l10n.retry))])),
-          data: (cats) => value.categorySpending.isEmpty ? Center(child: Text(l10n.noData)) : PieChart(PieChartData(sections: value.categorySpending.entries.map((e) {
-            final cat = cats.where((c) => c.id == e.key).firstOrNull;
-            return PieChartSectionData(value: e.value.toDouble(), title: cat == null ? '' : categoryLabel(cat.name, context), color: Color(cat?.colorValue ?? 0xff126b59), radius: 78, titleStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 11));
-          }).toList(), centerSpaceRadius: 30))),
-        )),
+        const SizedBox(height: 12),
+        SizedBox(
+          height: 210,
+          child: categories.when(
+            loading: () => const Center(child: CircularProgressIndicator()),
+            error: (e, s) => Center(child: Column(mainAxisSize: MainAxisSize.min, children: [
+              Text(l10n.errorGeneric),
+              TextButton(onPressed: () => ref.invalidate(categoriesProvider), child: Text(l10n.retry)),
+            ])),
+            data: (cats) {
+              if (value.categorySpending.isEmpty) return Center(child: Text(l10n.noData));
+              final sections = value.categorySpending.entries.map((entry) {
+                final category = cats.where((item) => item.id == entry.key).firstOrNull;
+                return PieChartSectionData(
+                  value: entry.value.toDouble(),
+                  title: category == null ? '' : categoryLabel(category.name, context),
+                  color: Color(category?.colorValue ?? 0xff126b59),
+                  radius: 78,
+                  titleStyle: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 11),
+                );
+              }).toList();
+              return PieChart(PieChartData(sections: sections, centerSpaceRadius: 30));
+            },
+          ),
+        ),
         const SizedBox(height: 20), Text(l10n.lastSixMonths, style: Theme.of(context).textTheme.titleLarge), const SizedBox(height: 12),
         SizedBox(height: 190, child: BarChart(BarChartData(maxY: (value.sixMonthSpending.fold<int>(0, (a,b) => a > b ? a : b) / 1000 * 1.2).clamp(1, double.infinity).toDouble(), titlesData: const FlTitlesData(show: false), borderData: FlBorderData(show: false), barGroups: List.generate(6, (i) => BarChartGroupData(x: i, barRods: [BarChartRodData(toY: value.sixMonthSpending[i] / 1000, color: Theme.of(context).colorScheme.primary, width: 20, borderRadius: BorderRadius.circular(5))]))))),
         const SizedBox(height: 20), Text(l10n.recentTransactions, style: Theme.of(context).textTheme.titleLarge),
